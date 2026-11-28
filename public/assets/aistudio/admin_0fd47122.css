@@ -1,0 +1,23 @@
+
+.ej-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.ej-card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:14px}
+.ej-full{grid-column:1 / -1}
+.ej-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.ej-row > div{min-width:180px}
+.ej-row-btn{min-width:120px}
+@media(max-width:1000px){.ej-grid{grid-template-columns:1fr}}
+
+/* Attendance readability: separate lesson dates and lesson-hour columns clearly. */
+.ej-attendance-grid{border-collapse:collapse!important;width:100%}
+.ej-attendance-grid th,.ej-attendance-grid td{border:1px solid #8c8f94!important;padding:9px!important;vertical-align:middle}
+.ej-attendance-grid thead th{background:#eaf2f8!important;border-bottom:2px solid #50575e!important}
+.ej-attendance-grid .ej-date-cell{background:#f6f7f7;font-weight:600}
+.ej-attendance-grid .ej-hour-cell{border-left:2px solid #646970!important;border-right:2px solid #646970!important;text-align:center}
+.ej-card{margin-bottom:16px}
+.ej-card table{border-collapse:collapse}
+.ej-card table th,.ej-card table td{border-bottom:1px solid #c3c4c7}
+
+/* Student roster: keep first and last name adjacent and make father-name column compact. */
+.ej-card table .ej-student-name{padding-right:4px!important;white-space:nowrap}
+.ej-card table .ej-student-surname{padding-left:4px!important;white-space:nowrap}
+.ej-card table .ej-student-father{padding-left:8px!important;white-space:nowrap}

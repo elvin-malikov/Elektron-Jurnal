@@ -1,0 +1,933 @@
+# ELEKTRON JURNAL — ANDROID VƏ IOS MOBİL TƏTBİQİ VƏ WORDPRESS İNTEQRASİYASI
+
+## 1. SƏNİN VƏZİFƏN
+
+Sən təcrübəli mobil tətbiq proqramçısı, Flutter mütəxəssisi, WordPress/PHP backend proqramçısı, REST API mühəndisi, verilənlər bazası arxitektoru və UI/UX dizaynerisən.
+
+Mənim mövcud WordPress saytımda “Elektron Jurnal” adlı məktəb və tədris mərkəzi idarəetmə pluginim var.
+
+Bu plugin əsasında müasir, təhlükəsiz, sürətli və real məlumatlarla işləyən Android və iOS mobil tətbiqi yaratmaq istəyirəm.
+
+Mobil tətbiq mövcud WordPress saytımla inteqrasiya olunmalıdır. Saytda olan qruplar, müəllimlər, tələbələr, fənlər, davamiyyət və qiymətləndirmə məlumatları mövcud sistemdən istifadə edilməklə idarə olunmalıdır.
+
+Tətbiqdə yalnız iki istifadəçi tərəfi olacaq:
+
+1. ADMINISTRATOR
+2. MÜƏLLİM
+
+TƏLƏBƏ KABİNETİ OLMAYACAQ.
+
+Tələbələrə aid məlumatlar administrator və səlahiyyətli müəllim tərəfindən idarə edilmək üçün sistemdə qalmalıdır. Lakin tələbələrin mobil tətbiqə daxil olması, ayrıca kabinet açması və öz məlumatlarını görməsi funksiyaları yaradılmamalıdır.
+
+Mənə yalnız dizayn və ya prototip lazım deyil. Məqsədim real WordPress serverinə qoşula bilən, API vasitəsilə məlumatları oxuyan və icazə verilən dəyişiklikləri serverdə saxlayan tam mobil tətbiq yaratmaqdır.
+
+Əgər plugin ZIP faylı təqdim etmişəmsə, əvvəlcə onu təhlil et. Mövcud PHP kodunu, WordPress hook-larını, istifadəçi rollarını, müəllim giriş sistemini, verilənlər bazası cədvəllərini və mövcud funksiyaları araşdır.
+
+Mövcud pluginin işlək funksiyalarını qoruyaraq yeni mobil inteqrasiya yarat.
+
+Kodun içində mövcud olmayan funksiyaların artıq işlədiyini iddia etmə. Sınaqdan keçirilməmiş funksiyaları hazır kimi təqdim etmə.
+
+---
+
+# 2. LAYİHƏNİN ƏSAS MƏQSƏDİ
+
+Aşağıdakı nəticələri hazırla:
+
+- Android mobil tətbiqi.
+- iOS mobil tətbiqi.
+- Administrator kabineti.
+- Müəllim kabineti.
+- Təhlükəsiz giriş və sessiya sistemi.
+- WordPress REST API inteqrasiyası.
+- Müəllimlərin idarə edilməsi.
+- Qrupların idarə edilməsi.
+- Tələbələrin idarə edilməsi.
+- Fənlərin idarə edilməsi.
+- Davamiyyətin qeydiyyatı.
+- Hər dərs saatı üçün keçilən mövzunun qeyd edilməsi.
+- Qiymətləndirmə bölməsi.
+- Tarix və dərs saatı üzrə filtrlər.
+- Bildirişlər.
+- Serverlə məlumat sinxronlaşdırılması.
+- Xəta emalı.
+- Android və iOS üçün build təlimatları.
+- Quraşdırma və istifadə sənədləri.
+
+Bütün interfeys Azərbaycan dilində olsun.
+
+Mobil tətbiq telefonda rahat istifadə üçün hazırlansın.
+
+---
+
+# 3. TEXNOLOGİYA
+
+Əsas seçim:
+
+Mobil tətbiq:
+- Flutter.
+- Dart.
+- Material Design 3.
+- Android və iOS dəstəyi.
+
+Backend:
+- Mövcud WordPress.
+- PHP.
+- WordPress REST API.
+- Mövcud MySQL/MariaDB verilənlər bazası.
+
+Əlavə imkanlar:
+- Firebase Cloud Messaging — push bildirişləri üçün.
+- Təhlükəsiz lokal token saxlama.
+- Git ilə versiya idarəetməsi.
+- API sənədləri üçün OpenAPI formatı.
+
+Əgər Google AI Studio seçilmiş texnologiyanı birbaşa işlədə və ya build edə bilmirsə, məhdudiyyəti izah et və uyğun mənbə kodu ilə build təlimatını təqdim et.
+
+Sadəcə veb səhifəni mobil tətbiq kimi göstərmə. Həqiqi mobil tətbiq layihəsi yarat.
+
+---
+
+# 4. ƏVVƏLCƏ MÖVCUD PLUGINİ TƏHLİL ET
+
+Plugin ZIP faylı təqdim olunubsa, ilk mərhələdə onu aç və təhlil et.
+
+Müəyyən et:
+
+- Pluginin adı və versiyası.
+- Əsas PHP faylları.
+- İstifadə olunan WordPress hook-ları.
+- Mövcud qısa kodlar.
+- İstifadəçi rolları.
+- Administrator giriş sistemi.
+- Müəllim kodu və parol sistemi.
+- Müəllimlərin aktiv/deaktiv vəziyyəti.
+- Qrupların saxlanma mexanizmi.
+- Fənlərin saxlanma mexanizmi.
+- Tələbələrin saxlanma mexanizmi.
+- Davamiyyətin saxlanma mexanizmi.
+- Qiymətləndirmə məlumatlarının saxlanma mexanizmi.
+- Dərs mövzularının saxlanması üçün mövcud imkanlar.
+- Mövcud icazə yoxlamaları.
+- Məlumatların təhlükəsizliyi.
+- Mobil tətbiq üçün çatışmayan API imkanları.
+
+Mövcud məlumat modelini təhlil etmədən yeni verilənlər bazası yaratma.
+
+Əgər yeni cədvəl tələb olunursa, bunun səbəbini izah et və məlumat itkisinə yol verməyən migrasiya mexanizmi hazırla.
+
+Mövcud WordPress saytının verilənlər bazasını silmə və sıfırlama.
+
+Mövcud müəllim, tələbə, qrup, fənn, davamiyyət və qiymət məlumatlarını qoruyub saxla.
+
+---
+
+# 5. TƏTBİQDƏ YALNIZ İKİ ROL OLSUN
+
+## A. ADMINISTRATOR
+
+Administrator mövcud WordPress administrator hesabı ilə və ya mövcud sistemə uyğun təhlükəsiz autentifikasiya mexanizmi ilə daxil olsun.
+
+Administrator üçün aşağıdakı bölmələr yaradılsın:
+
+1. Ana səhifə.
+2. Müəllimlər.
+3. Qruplar.
+4. Tələbələr.
+5. Fənlər.
+6. Davamiyyət.
+7. Qiymətləndirmə.
+8. Dərs mövzuları.
+9. Hesabatlar.
+10. Bildirişlər.
+11. Profil.
+12. Çıxış.
+
+Bu siyahını mövcud pluginin real funksiyalarına uyğunlaşdır.
+
+### Administrator ana səhifəsi
+
+Ana səhifədə məlumatlar serverdən əldə edilsin.
+
+Mümkün göstəricilər:
+
+- Müəllimlərin sayı.
+- Aktiv müəllimlərin sayı.
+- Qrupların sayı.
+- Tələbələrin sayı.
+- Fənlərin sayı.
+- Bugünkü dərslər.
+- Bugünkü davamiyyət qeydləri.
+- Son fəaliyyətlər.
+
+Məlumat mövcud deyilsə, saxta rəqəmlər göstərmə. Bunun əvəzinə uyğun boş vəziyyət və ya məlumatın əldə edilmədiyini bildirən mesaj göstər.
+
+### Müəllimlərin idarə edilməsi
+
+Administrator aşağıdakıları edə bilsin:
+
+- Müəllim siyahısına baxmaq.
+- Yeni müəllim yaratmaq.
+- Müəllimin adını dəyişmək.
+- Müəllimə unikal kod təyin etmək.
+- Müəllim üçün parol yaratmaq və ya yeniləmək.
+- Müəllimi aktivləşdirmək.
+- Müəllimi deaktivləşdirmək.
+- Müəllimə bir və ya bir neçə qrup təyin etmək.
+- Müəllimə bir və ya bir neçə fənn təyin etmək.
+- Müəllimin qrup təyinatını dəyişmək.
+- Müəllimin fənn təyinatını dəyişmək.
+- Müəllimi silmək, əgər mövcud sistem bunu dəstəkləyirsə.
+
+Müəllim deaktiv edilərsə, yeni giriş bloklansın. Mövcud sessiyanın icazələri də server tərəfində yenidən yoxlanılsın.
+
+### Qrupların idarə edilməsi
+
+Administrator:
+
+- Qruplara baxa bilsin.
+- Yeni qrup yarada bilsin.
+- Qrup məlumatlarını redaktə edə bilsin.
+- Qrupa tələbə əlavə edə bilsin.
+- Qrupun müəllim və fənn təyinatlarını görə bilsin.
+- Mövcud sistemin dəstəklədiyi halda qrupu silə bilsin.
+
+### Tələbələrin idarə edilməsi
+
+Tələbə kabineti yaradılmır, lakin administrator tələbələrin məlumatlarını idarə etməlidir.
+
+Administrator:
+
+- Tələbə siyahısına baxa bilsin.
+- Tələbə axtara bilsin.
+- Yeni tələbə yarada bilsin.
+- Tələbə məlumatlarını redaktə edə bilsin.
+- Tələbəni qrupa təyin edə bilsin.
+- Tələbənin fənn və müəllim əlaqələrini idarə edə bilsin.
+- Mövcud sistemin imkanlarına uyğun tələbəni silə bilsin.
+
+Tələbənin məlumatları yalnız səlahiyyətli administrator tərəfindən dəyişdirilsin.
+
+### Fənlərin idarə edilməsi
+
+Administrator:
+
+- Fənləri görə bilsin.
+- Fənn əlavə edə bilsin.
+- Fənnin adını dəyişə bilsin.
+- Fənni müəllim və qruplarla əlaqələndirə bilsin.
+- Mövcud sistemin imkanlarına uyğun fənni silə bilsin.
+
+### Davamiyyətə nəzarət
+
+Administrator bütün qruplar üzrə davamiyyət məlumatlarına baxa bilsin.
+
+Filtrlər:
+
+- Qrup.
+- Fənn.
+- Müəllim.
+- Tarix.
+- Dərs saatı.
+- Tələbə.
+- Davamiyyət statusu.
+
+Administratorun düzəliş səlahiyyəti müəllimin məhdudiyyətlərindən ayrı olmalıdır.
+
+### Qiymətləndirməyə nəzarət
+
+Administrator mövcud sistemdə saxlanılan qiymətlərə baxa bilsin.
+
+Mövcud icazələrə uyğun olaraq qiymətləri düzəldə bilsin.
+
+Dəyişikliklər üçün audit qeydi aparılması nəzərdə tutulsun.
+
+### Dərs mövzularına nəzarət
+
+Administrator bütün qruplar üzrə dərs mövzularına baxa bilsin.
+
+Filtrlər:
+
+- Tarix.
+- Qrup.
+- Fənn.
+- Müəllim.
+- Dərs saatı.
+
+Administratorun mövzuya düzəliş etmək və ya silmək səlahiyyəti mövcud biznes qaydalarına uyğun olsun.
+
+---
+
+## B. MÜƏLLİM
+
+Müəllim öz hesabı ilə daxil olsun.
+
+Əgər mövcud plugin müəllim kodu və parolundan istifadə edirsə, həmin giriş mexanizmini qoruyaraq mobil API ilə əlaqələndir.
+
+Müəllim kabinetində aşağıdakı bölmələr olsun:
+
+1. Ana səhifə.
+2. Mənim qruplarım.
+3. Mənim fənlərim.
+4. Tələbələr.
+5. Davamiyyət.
+6. Dərsin mövzusu.
+7. Qiymətləndirmə.
+8. Dərs tarixçəsi.
+9. Bildirişlər.
+10. Profil.
+11. Çıxış.
+
+Müəllim yalnız ona administrator tərəfindən təyin edilmiş qrupları və fənləri görə bilsin.
+
+Müəllim digər müəllimlərin qruplarını, tələbələrini və məlumatlarını görə bilməsin.
+
+Müəllim:
+
+- Yeni qrup yarada bilməsin.
+- Qrup məlumatlarını dəyişə bilməsin.
+- Yeni tələbə yarada bilməsin.
+- Tələbənin şəxsi məlumatlarını dəyişə bilməsin.
+- Yeni fənn yarada bilməsin.
+- Müəllim hesablarını idarə edə bilməsin.
+- Administrator funksiyalarına daxil ola bilməsin.
+- İcazəsiz hesabatlara baxa bilməsin.
+
+Bu məhdudiyyətlər həm mobil tətbiqdə, həm də WordPress serverində tətbiq edilsin.
+
+---
+
+# 6. TƏLƏBƏ TƏRƏFİ TAMAMİLƏ OLMASIN
+
+Bu, dəyişdirilməsi qadağan olunan əsas tələbdir.
+
+Tətbiqdə TƏLƏBƏ KABİNETİ YARATMA.
+
+Aşağıdakı funksiyalar mobil tətbiqdə olmasın:
+
+- Tələbə girişi.
+- Tələbə üçün ayrıca giriş forması.
+- Tələbə kabineti.
+- Tələbənin şəxsi profili.
+- Tələbənin öz davamiyyətinə baxması.
+- Tələbənin qiymətlərinə baxması.
+- Tələbənin öz dərs mövzularına baxması.
+- Tələbə üçün ayrıca ana səhifə.
+- Tələbə üçün naviqasiya menyusu.
+- Tələbə üçün ayrıca mobil API funksiyaları.
+
+Tələbə məlumatları administrator və müəllim tərəfindən istifadə olunmaq üçün WordPress sistemində qalmalıdır.
+
+Tələbələrin mövcud WordPress hesablarını və məlumatlarını silmə.
+
+Mobil tətbiqdə yalnız administrator və müəllim hesablarının daxil olmasına icazə ver.
+
+İstifadəçinin rolunu serverdə yoxla. Müştəri tərəfdə saxta rol göndərilməsi ilə administrator səlahiyyətlərinin əldə edilməsinə yol vermə.
+
+---
+
+# 7. GİRİŞ SİSTEMİ VƏ TƏHLÜKƏSİZLİK
+
+Tətbiq açılanda bir giriş səhifəsi göstərilsin.
+
+Giriş məlumatları mövcud WordPress və Elektron Jurnal plugininin mexanizminə uyğun qəbul edilsin.
+
+Daxil olduqdan sonra server istifadəçinin rolunu müəyyən etsin:
+
+- Administrator → Administrator kabineti.
+- Müəllim → Müəllim kabineti.
+- Tələbə → giriş rədd edilir.
+- İcazəsiz hesab → giriş rədd edilir.
+- Deaktiv müəllim → giriş rədd edilir.
+
+Təhlükəsizlik tələbləri:
+
+- HTTPS.
+- Təhlükəsiz autentifikasiya.
+- Server tərəfindən rol yoxlaması.
+- Hər API sorğusunda icazə yoxlaması.
+- Təhlükəsiz sessiya idarəetməsi.
+- Tokenlərin təhlükəsiz saxlanması.
+- Logout zamanı sessiyanın ləğvi.
+- Giriş cəhdlərinin məhdudlaşdırılması.
+- Parolların açıq saxlanılmaması.
+- SQL injection-a qarşı qorunma.
+- XSS risklərinin azaldılması.
+- REST API sorğularında giriş məlumatlarının yoxlanması.
+- Həssas məlumatların loglarda göstərilməməsi.
+- Başqa istifadəçinin məlumatlarına girişin bloklanması.
+
+WordPress-in mövcud autentifikasiya mexanizmini təhlil et.
+
+Mobil tətbiq üçün uyğun, təhlükəsiz token mexanizmi qur. Mövcud sistemin dəstəkləmədiyi autentifikasiyanı hazır kimi göstərmə.
+
+Administrator parolunu, verilənlər bazası parolunu və məxfi API açarlarını mobil tətbiqin mənbə koduna yazma.
+
+Tətbiqə göndərilən User ID nömrəsini etibarlı identifikasiya sübutu hesab etmə.
+
+---
+
+# 8. WORDPRESS REST API İNTEQRASİYASI
+
+Mobil tətbiq mövcud WordPress saytının API-si vasitəsilə işləsin.
+
+Mobil tətbiq WordPress verilənlər bazasına birbaşa qoşulmasın.
+
+Mövcud pluginin funksiyalarını təhlil edərək uyğun REST API marşrutları yarat.
+
+Aşağıdakı marşrutlar nümunədir. Onları mövcud pluginin koduna uyğunlaşdır:
+
+Autentifikasiya:
+- POST /wp-json/elektron-jurnal/v1/auth/login
+- POST /wp-json/elektron-jurnal/v1/auth/logout
+- GET /wp-json/elektron-jurnal/v1/auth/me
+
+Administrator:
+- GET /wp-json/elektron-jurnal/v1/admin/dashboard
+- GET /wp-json/elektron-jurnal/v1/admin/teachers
+- POST /wp-json/elektron-jurnal/v1/admin/teachers
+- GET /wp-json/elektron-jurnal/v1/admin/groups
+- POST /wp-json/elektron-jurnal/v1/admin/groups
+- GET /wp-json/elektron-jurnal/v1/admin/students
+- POST /wp-json/elektron-jurnal/v1/admin/students
+- GET /wp-json/elektron-jurnal/v1/admin/subjects
+- POST /wp-json/elektron-jurnal/v1/admin/subjects
+- GET /wp-json/elektron-jurnal/v1/admin/attendance
+- GET /wp-json/elektron-jurnal/v1/admin/grades
+- GET /wp-json/elektron-jurnal/v1/admin/lesson-topics
+
+Müəllim:
+- GET /wp-json/elektron-jurnal/v1/teacher/dashboard
+- GET /wp-json/elektron-jurnal/v1/teacher/groups
+- GET /wp-json/elektron-jurnal/v1/teacher/subjects
+- GET /wp-json/elektron-jurnal/v1/teacher/students
+- GET /wp-json/elektron-jurnal/v1/teacher/attendance
+- POST /wp-json/elektron-jurnal/v1/teacher/attendance
+- GET /wp-json/elektron-jurnal/v1/teacher/lesson-topics
+- POST /wp-json/elektron-jurnal/v1/teacher/lesson-topics
+- GET /wp-json/elektron-jurnal/v1/teacher/grades
+- POST /wp-json/elektron-jurnal/v1/teacher/grades
+
+Bunlar ilkin siyahıdır. Mövcud sistemdə məlumatı əldə etmək və ya dəyişmək üçün uyğun marşrutları təhlil edərək müəyyən et.
+
+Hər API marşrutu üçün:
+
+- HTTP metodu.
+- Autentifikasiya tələbi.
+- İcazə qaydası.
+- Sorğu parametrləri.
+- Cavab formatı.
+- Xəta cavabları.
+- Məlumat yoxlamaları.
+- Səhifələmə.
+- Filtrlər.
+
+müəyyən edilsin.
+
+Bütün cavablar JSON formatında qaytarılsın.
+
+API səhvlərində uyğun HTTP status kodlarından istifadə et.
+
+Mövcud pluginin verilənlər bazası cədvəllərini və məlumat strukturunu araşdırmadan SQL sorğuları uydurma.
+
+---
+
+# 9. DAVAMİYYƏT BÖLMƏSİ
+
+Davamiyyət mobil tətbiqin əsas funksiyalarından biridir.
+
+Müəllim “Davamiyyət” bölməsinə daxil olduqda:
+
+1. Qrup seçsin.
+2. Fənn seçsin.
+3. Tarix seçsin.
+4. Dərs saatını seçsin.
+5. Tələbələrin siyahısı açılsın.
+6. Hər tələbə üçün davamiyyət statusu seçsin.
+7. Keçilən mövzunu daxil etsin.
+8. Məlumatları yoxlayıb yadda saxlasın.
+
+Müəllim yalnız özünə təyin edilmiş qrup və fənləri seçə bilsin.
+
+Hər dərs saatı ayrıca qeydiyyat vahidi olsun.
+
+Davamiyyət statusları mövcud pluginə uyğunlaşdırılmaqla ən azı aşağıdakıları əhatə etsin:
+
+- İştirak.
+- Qaib.
+- Üzürlü.
+- Üzürsüz.
+
+Əgər “Üzürlü” və “Üzürsüz” əsas status deyil, qaib qeydinə aid əlavə məlumatdırsa, mövcud məlumat modelini qoruyaraq bunu düzgün qur.
+
+Davamiyyət ekranında aşağıdakılar görünsün:
+
+- Qrup.
+- Fənn.
+- Tarix.
+- Dərs saatı.
+- Tələbə adı və soyadı.
+- Status.
+- Mövzu sahəsi.
+- Yadda saxla düyməsi.
+
+Cədvəl telefonda rahat istifadə olunsun.
+
+Uzun siyahılarda axtarış və sürüşdürmə dəstəyi olsun.
+
+### Davamiyyət məhdudiyyətləri
+
+- Müəllim yalnız icazəli qrup və fənn üzrə davamiyyət qeyd etsin.
+- Yadda saxlanmış davamiyyət müəllim tərəfindən sonradan dəyişdirilə bilməsin.
+- Növbəti gün və keçmiş tarixlər üzrə məhdudiyyətlər mövcud pluginin qaydalarına uyğun tətbiq edilsin.
+- Administrator üçün ayrıca düzəliş icazəsi saxlanılsın.
+- Təkrar sorğuların eyni məlumatı iki dəfə yaratmasının qarşısı alınsın.
+- Məlumat serverdə saxlanılmadan uğurlu əməliyyat mesajı göstərilməsin.
+- Məlumat saxlanıldıqdan sonra serverdən nəticə təsdiqlənsin.
+
+Bu məhdudiyyətlər yalnız mobil interfeysdə deyil, backend-də də tətbiq edilməlidir.
+
+---
+
+# 10. HƏR DƏRS SAATINA KEÇİLƏN MÖVZU
+
+Bu funksiyanı xüsusi diqqətlə hazırla.
+
+Müəllim “Jurnal → Davamiyyət” bölməsində hər dərs saatını açanda həmin saatın davamiyyət cədvəli görünsün.
+
+Cədvəlin aşağı hissəsində mövcud “Qeyd et — 1-ci saat”, “Qeyd et — 2-ci saat” və s. bölmələrinə uyğun olaraq ayrıca “Keçilən mövzu” sahəsi olsun.
+
+Məsələn:
+
+Tarix: 28.10.2026
+Qrup: A1
+Fənn: Riyaziyyat
+Dərs saatı: 2-ci saat
+Keçilən mövzu: Kvadrat tənliklər
+Müəllim: Sistemə daxil olmuş müəllim
+
+Müəllim həmin saatda keçdiyi mövzunu yazıb “Yadda saxla” düyməsini bassın.
+
+Mövzu aşağıdakı məlumatlarla əlaqələndirilsin:
+
+- Qrup ID.
+- Fənn ID.
+- Müəllim ID.
+- Tarix.
+- Dərs saatı.
+
+Mövcud pluginin məlumat modelinə uyğun əlavə əlaqələr tələb oluna bilər.
+
+Mövzu bir dərs saatı üçün təkrar-təkrar yaradılmasın. Eyni qeydin redaktə qaydası mövcud biznes məntiqinə uyğun müəyyən edilsin.
+
+Mövzu serverdə saxlanılsın və administrator onu sonradan görə bilsin.
+
+Tətbiq yenidən açıldıqda saxlanmış mövzu yenidən yüklənsin.
+
+Mövzu üçün əlavə funksiyalar:
+
+- Tarix üzrə axtarış.
+- Qrup üzrə filtr.
+- Fənn üzrə filtr.
+- Müəllim üzrə filtr.
+- Dərs saatı üzrə filtr.
+
+Mövzunun saxlanılması uğursuz olarsa, aydın xəta mesajı göstər.
+
+---
+
+# 11. QİYMƏTLƏNDİRMƏ BÖLMƏSİ
+
+Mövcud pluginin qiymətləndirmə sistemini təhlil et.
+
+Müəllim yalnız təyin olunmuş qrup və fənn üzrə qiymət daxil edə bilsin.
+
+Qiymətləndirmə ekranında mövcud sistemə uyğun olaraq aşağıdakılar göstərilə bilər:
+
+- Qrup.
+- Fənn.
+- Tələbə.
+- Tarix.
+- Qiymətləndirmə növü.
+- Qiymət.
+- Qeyd.
+
+Müəllim qiymət daxil edərkən məlumatları yoxlasın və yadda saxlasın.
+
+Mövcud sistemdə saxlanmış qiymətlərin müəllim tərəfindən dəyişdirilməsinə qadağa varsa, bu qayda qorunsun.
+
+Administratorun səlahiyyəti ayrıca saxlanılsın.
+
+Müəllim API-yə birbaşa sorğu göndərməklə və ya mobil tətbiqi dəyişdirməklə qiymətləndirmə məhdudiyyətlərini keçə bilməsin.
+
+---
+
+# 12. MÜƏLLİM VƏ QRUP İCAZƏLƏRİ
+
+Hər müəllimin qrupları və fənləri administrator tərəfindən təyin edilməlidir.
+
+Mobil tətbiq daxil olan müəllimə yalnız onun real təyinatlarını serverdən alıb göstərsin.
+
+Müəllim başqa qrupun ID nömrəsini sorğuya daxil edərək həmin qrupa giriş əldə edə bilməsin.
+
+Hər API sorğusunda aşağıdakılar yoxlanılsın:
+
+- İstifadəçi daxil olubmu?
+- İstifadəçi aktivdirmi?
+- İstifadəçi müəllimdir, yoxsa administratordur?
+- Müəllim bu qrupa təyin edilibmi?
+- Müəllim bu fənnə təyin edilibmi?
+- Əməliyyat həmin istifadəçi üçün icazəlidirmi?
+- Seçilmiş tarix və dərs saatı qaydalara uyğundurmu?
+
+Tətbiqin daxilində düyməni gizlətmək təhlükəsizlik üçün kifayət deyil. Eyni məhdudiyyət server tərəfində də olmalıdır.
+
+---
+
+# 13. DİZAYN
+
+Mobil tətbiqin dizaynı müasir, səliqəli və peşəkar olsun.
+
+Dil: Azərbaycan dili.
+
+Tarix: DD.MM.YYYY.
+
+Saat: 24 saatlıq format.
+
+Əsas ekranlar:
+
+- Giriş.
+- Administrator ana səhifəsi.
+- Müəllim ana səhifəsi.
+- Müəllim siyahısı.
+- Qrup siyahısı.
+- Tələbə siyahısı.
+- Fənn siyahısı.
+- Davamiyyət cədvəli.
+- Keçilən mövzu forması.
+- Qiymətləndirmə forması.
+- Davamiyyət tarixçəsi.
+- Mövzu tarixçəsi.
+- Bildirişlər.
+- Profil.
+
+Dizayn tələbləri:
+
+- Aydın rəng palitrası.
+- Rahat oxunan mətnlər.
+- Böyük toxunma düymələri.
+- Sadə naviqasiya.
+- Aşağı menyu və ya uyğun yan menyu.
+- Yüklənmə indikatorları.
+- Boş siyahılar üçün izahlı mesajlar.
+- Xəta və uğur bildirişləri.
+- Form sahələrinin yoxlanması.
+- Telefon ekranına uyğun cədvəllər.
+- Qaranlıq rejim dəstəyi, əgər praktikdirsə.
+
+Administrator və müəllim üçün fərqli ana səhifələr yaradılmalıdır.
+
+Tələbə kabinetinə aid heç bir ekran yaratma.
+
+---
+
+# 14. AXTARIŞ VƏ FİLTRLƏR
+
+Administrator üçün:
+
+- Müəllim axtarışı.
+- Qrup axtarışı.
+- Tələbə axtarışı.
+- Fənn axtarışı.
+- Davamiyyət filtrləri.
+- Qiymətləndirmə filtrləri.
+- Mövzu filtrləri.
+
+Müəllim üçün:
+
+- Təyin edilmiş qruplar üzrə axtarış.
+- Tələbə adı və soyadına görə axtarış.
+- Tarix üzrə filtr.
+- Fənn üzrə filtr.
+- Dərs saatı üzrə filtr.
+- Davamiyyət statusu üzrə filtr.
+
+Axtarış və filtrlər böyük məlumat siyahılarında da işləsin.
+
+Mümkün olduqda səhifələmə tətbiq et.
+
+Məlumatların təhlükəsizliyi üçün filtrlər backend-də də yoxlanılsın.
+
+---
+
+# 15. BİLDİRİŞLƏR
+
+Firebase Cloud Messaging ilə push bildirişləri üçün inteqrasiya hazırla.
+
+Mümkün bildirişlər:
+
+- Müəllimə yeni qrup təyin edilməsi.
+- Müəllimə yeni fənn təyin edilməsi.
+- Administrator elanları.
+- Davamiyyət əməliyyatının nəticəsi.
+- Qiymətləndirmə əməliyyatının nəticəsi.
+- Yeni sistem bildirişi.
+
+Bildirişlər istifadəçinin roluna və icazələrinə uyğun göndərilsin.
+
+Tələbə mobil tətbiqi və tələbə bildiriş kabineti yaradılmasın.
+
+Firebase konfiqurasiyası verilməyibsə, konfiqurasiya üçün lazım olan addımları sənədləşdir. Real push bildirişlərinin işlədiyini əsassız olaraq iddia etmə.
+
+---
+
+# 16. WORDPRESS BACKEND MODULU
+
+Əgər mövcud plugin mobil tətbiq üçün lazımi API funksiyalarını təmin etmirsə, uyğun inteqrasiya modulu hazırla.
+
+Modul:
+
+- Mövcud pluginin məlumat modelinə uyğun işləməlidir.
+- WordPress REST API-dən istifadə etməlidir.
+- Autentifikasiyanı yoxlamalıdır.
+- İstifadəçi rollarını yoxlamalıdır.
+- Qrup və fənn təyinatlarını yoxlamalıdır.
+- Məlumatları sanitizasiya etməlidir.
+- SQL sorğularını təhlükəsiz icra etməlidir.
+- Xətaları təhlükəsiz şəkildə qaytarmalıdır.
+- Mövcud məlumatları qoruyub saxlamalıdır.
+- Quraşdırma və yeniləmə təlimatına malik olmalıdır.
+
+Mümkün fayl strukturu:
+
+elektron-jurnal-mobile-api/
+    elektron-jurnal-mobile-api.php
+    includes/
+        class-ej-auth.php
+        class-ej-rest-api.php
+        class-ej-permissions.php
+        class-ej-admin-api.php
+        class-ej-teacher-api.php
+        class-ej-attendance.php
+        class-ej-lesson-topics.php
+        class-ej-grades.php
+        class-ej-notifications.php
+    readme.txt
+
+Bu strukturu mövcud pluginin quruluşuna uyğun dəyişə bilərsən.
+
+Mövcud pluginin kodunu araşdırmadan fayl adlarını və funksiyaları kor-koranə təyin etmə.
+
+Əgər ayrıca modul yaratmaq daha təhlükəsiz və rahatdırsa, onu ayrıca quraşdırıla bilən WordPress plugin ZIP-i kimi təqdim et.
+
+---
+
+# 17. MOBİL TƏTBİQİN WORDPRESS SAYTI İLƏ ƏLAQƏSİ
+
+Tətbiqdə server ünvanı konfiqurasiya edilə bilən olsun.
+
+Məsələn, sayt ünvanı:
+
+https://SAYTIN-DOMENI.az
+
+Bu yalnız nümunədir. Real domeni özbaşına uydurma.
+
+API ünvanları sayt domeninə əsasən düzgün qurulsun.
+
+Tətbiq aşağıdakı halları idarə etsin:
+
+- Server əlçatan deyil.
+- İnternet bağlantısı yoxdur.
+- Sessiya bitib.
+- Giriş məlumatları səhvdir.
+- İstifadəçi deaktiv edilib.
+- İcazə yoxdur.
+- Məlumat tapılmadı.
+- Məlumat yadda saxlanmadı.
+- Sorğu təkrar göndərilib.
+- Serverdə məlumat dəyişib.
+
+Məlumatın serverdə saxlanılması təsdiqlənməyibsə, istifadəçiyə əməliyyatın uğurlu olduğunu bildirmə.
+
+Offline rejim əlavə edilərsə, davamiyyət və qiymətləndirmə kimi vacib əməliyyatların sinxronlaşdırılması ayrıca layihələndirilsin. Konfliktlərin həlli qaydası müəyyən edilmədən məlumatların üzərinə avtomatik yazma.
+
+---
+
+# 18. TESTLƏR
+
+Aşağıdakı testləri hazırla.
+
+## Giriş testləri
+
+- Administrator uğurla daxil olur.
+- Müəllim uğurla daxil olur.
+- Səhv parolla giriş rədd edilir.
+- Tələbə hesabı ilə giriş rədd edilir.
+- Deaktiv müəllim daxil ola bilmir.
+- Logout sessiyanı bağlayır.
+- İcazəsiz API sorğusu rədd edilir.
+
+## Administrator testləri
+
+- Müəllim siyahısı açılır.
+- Müəllim əlavə edilir.
+- Müəllim deaktiv edilir.
+- Qrup siyahısı açılır.
+- Tələbə siyahısı açılır.
+- Fənn siyahısı açılır.
+- Davamiyyət məlumatları görünür.
+- Dərs mövzuları görünür.
+- İcazəli düzəlişlər serverdə saxlanılır.
+
+## Müəllim testləri
+
+- Müəllim yalnız öz qruplarını görür.
+- Müəllim yalnız öz fənlərini görür.
+- Tələbə siyahısı açılır.
+- Davamiyyət qeyd olunur.
+- Mövzu qeyd olunur.
+- Qiymətləndirmə mövcud qaydalara uyğun işləyir.
+- Başqa qrupun məlumatlarına giriş rədd edilir.
+- Müəllim icazəsiz tələbə məlumatlarını redaktə edə bilmir.
+- Müəllim qrup və fənn yarada bilmir.
+- Davamiyyət məhdudiyyətləri serverdə yoxlanılır.
+
+## Təhlükəsizlik testləri
+
+- Saxta administrator rolu göndərilməsi.
+- Başqa istifadəçinin ID-si ilə sorğu.
+- Etibarsız token.
+- Bitmiş sessiya.
+- İcazəsiz qrup ID-si.
+- İcazəsiz fənn ID-si.
+- Təkrar sorğular.
+- Səhv tarix.
+- Səhv dərs saatı.
+- Zərərli parametr.
+- Boş məlumat.
+
+Testlərdə real şəxslərin məlumatlarından istifadə etmə.
+
+Test edilməmiş funksiyaları uğurlu test edilmiş kimi göstərmə.
+
+---
+
+# 19. TƏHVİL VERİLƏCƏK FAYLLAR
+
+Layihənin sonunda mümkün olduqda aşağıdakıları təqdim et:
+
+1. Flutter mobil tətbiqinin tam mənbə kodu.
+2. Android üçün build edilə bilən layihə.
+3. iOS üçün build edilə bilən layihə.
+4. WordPress API inteqrasiya modulu.
+5. Modulun ZIP faylı.
+6. API sənədləri.
+7. Verilənlər bazası migrasiya faylları, əgər zəruridirsə.
+8. Quraşdırma təlimatı.
+9. Konfiqurasiya təlimatı.
+10. Test nəticələri.
+11. Android APK/AAB yaratmaq üçün təlimat.
+12. iOS build yaratmaq üçün təlimat.
+13. Firebase konfiqurasiya təlimatı.
+14. Git üçün uyğun layihə strukturu.
+15. Məlum məhdudiyyətlərin siyahısı.
+
+Əgər hazır APK/AAB və ya iOS tətbiqini bu mühitdə yaratmaq mümkün deyilsə, bunu açıq bildir və build üçün lazım olan bütün mənbə fayllarını təqdim et.
+
+Sadəcə kod nümunəsi vermə. Mümkün olduqda bütün layihə fayllarını və arxivləri hazırla.
+
+İşləməyən düymələri, saxta məlumatları və tamamlanmamış funksiyaları işlək kimi təqdim etmə.
+
+---
+
+# 20. İŞİN İCRA ARDICILLIĞI
+
+İşi bu ardıcıllıqla gör:
+
+MƏRHƏLƏ 1:
+Mövcud WordPress plugininin ZIP faylını təhlil et.
+
+MƏRHƏLƏ 2:
+Mövcud məlumat modelini, giriş sistemini və icazələri sənədləşdir.
+
+MƏRHƏLƏ 3:
+Mobil tətbiq üçün API arxitekturasını hazırla.
+
+MƏRHƏLƏ 4:
+Təhlükəsiz autentifikasiya və rol yoxlamalarını yarat.
+
+MƏRHƏLƏ 5:
+WordPress backend/API modulunu hazırla.
+
+MƏRHƏLƏ 6:
+API testlərini hazırla və mümkün olanları icra et.
+
+MƏRHƏLƏ 7:
+Flutter layihəsinin strukturunu yarat.
+
+MƏRHƏLƏ 8:
+Giriş ekranını və Administrator kabinetini hazırla.
+
+MƏRHƏLƏ 9:
+Müəllim kabinetini hazırla.
+
+MƏRHƏLƏ 10:
+Davamiyyət sistemini inteqrasiya et.
+
+MƏRHƏLƏ 11:
+Dərsin mövzusu sistemini inteqrasiya et.
+
+MƏRHƏLƏ 12:
+Qiymətləndirməni inteqrasiya et.
+
+MƏRHƏLƏ 13:
+Bildirişləri və xəta emalını əlavə et.
+
+MƏRHƏLƏ 14:
+Təhlükəsizlik və funksional testləri icra et.
+
+MƏRHƏLƏ 15:
+Quraşdırma sənədlərini və build təlimatını hazırla.
+
+MƏRHƏLƏ 16:
+Mənbə kodunu və quraşdırıla bilən arxivləri təqdim et.
+
+Hər mərhələdə hansı işlərin tamamlandığını və hansının qaldığını bildir.
+
+Əgər vacib məlumat çatışmırsa, onu ayrıca soruş. Çatışmayan məlumatı özündən uydurma.
+
+---
+
+# 21. SON QƏBUL ŞƏRTLƏRİ
+
+Layihə aşağıdakı şərtlərə cavab verməlidir:
+
+- Tətbiqdə yalnız Administrator və Müəllim tərəfi mövcuddur.
+- Tələbə girişi yoxdur.
+- Tələbə kabineti yoxdur.
+- Tələbə məlumatları WordPress-də qorunub saxlanılır.
+- Administrator mövcud səlahiyyətlərinə uyğun idarəetmə edə bilir.
+- Müəllim yalnız təyin olunmuş qrup və fənləri görür.
+- Müəllim davamiyyət qeyd edə bilir.
+- Müəllim hər dərs saatı üçün mövzu qeyd edə bilir.
+- Dərs mövzuları serverdə saxlanılır.
+- Administrator mövzuları görə bilir.
+- Qiymətləndirmə mövcud pluginin qaydalarına uyğun işləyir.
+- API təhlükəsizdir.
+- İcazələr server tərəfində yoxlanılır.
+- Məlumatlar mövcud WordPress saytı ilə sinxron işləyir.
+- Android layihəsi build edilə bilir.
+- iOS layihəsi üçün build təlimatı mövcuddur.
+- Quraşdırma təlimatı təqdim edilir.
+- Test nəticələri dürüst şəkildə sənədləşdirilir.
+- Mövcud məlumatlar itirilmir.
+- Mövcud pluginin işlək funksiyaları qorunur.
+
+İNDİ İLK OLARAQ TƏQDİM EDİLMİŞ ELEKTRON JURNAL PLUGINİNİ TƏHLİL ET. ƏVVƏLCƏ REAL KODU VƏ MƏLUMAT STRUKTURUNU ARAŞDIR, SONRA MOBİL TƏTBİQ ÜÇÜN TEXNİKİ PLAN HAZIRLA.
+
+ƏSAS PRİORİTETLƏR:
+1. Yalnız Administrator və Müəllim.
+2. Tələbə kabinetinin olmaması.
+3. Mövcud WordPress saytı ilə inteqrasiya.
+4. Təhlükəsizlik və rol icazələri.
+5. Davamiyyət və dərs mövzularının düzgün saxlanması.
+6. Real işləyən, build edilə bilən layihə.

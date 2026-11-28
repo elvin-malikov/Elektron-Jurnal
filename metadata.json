@@ -1,0 +1,7 @@
+{
+  "name": "Elektron Jurnal",
+  "description": "Məktəb və tədris mərkəzləri üçün elektron jurnal sistemi: Administrator və Müəllim kabineti, davamiyyət, keçilən dərslərin mövzuları və qiymətləndirmə.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

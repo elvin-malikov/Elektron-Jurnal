@@ -1,0 +1,6 @@
+
+.ej-student .ej-card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:14px;margin:12px 0}
+.ej-student table{width:100%;border-collapse:collapse}
+.ej-student th,.ej-student td{border:1px solid #ddd;padding:8px;text-align:left}
+.ej-student thead th{background:#f6f7f7}
+.ej-student .description{opacity:.8}
